@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
 jobs:
-  spectral-localization:
+  compile-research-142:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,8 +32,16 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          lean -DwarningAsError=true research/142/SpectralLocalization.lean 2>&1 | tee lean-142.log
-          if grep -q 'sorryAx' lean-142.log; then
-            echo "Unexpected sorryAx dependency"
-            exit 1
-          fi
+          status=0
+          for file in research/142/*.lean; do
+            echo "::group::$file"
+            if ! lean -DwarningAsError=true "$file" 2>&1 | tee lean-142.log; then
+              status=1
+            fi
+            if grep -q 'sorryAx' lean-142.log; then
+              echo "Unexpected sorryAx dependency in $file"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$status"

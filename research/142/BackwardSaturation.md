@@ -22,6 +22,8 @@ We can instead weight each fault edge by log(1/q) and each productive edge by ze
 
 Both bounds allow the heavy signature to change between visited nodes, with the old lifts kept fixed. W<=d(root) log 3 whenever a viable path exists. A sufficient root-scale result would be W=O_H(1/alpha); neither recurrence proves such an estimate.
 
+**Subsequent U4 result.** [BalancedEscape](BalancedEscape.md) supplies a relative small-doubling reduction proving the finite-W bound with the published Bloom–Sisask theorem as input; it is not an independent Roth proof. It also gives a reachable heavy state with W=infinity and an internal balanced-gap extension of the saturation graph that rescues it. The latter preserves R with a density-independent A-retention bound. A new independent quantitative forcing argument remains open.
+
 ## Strict test cases
 
 1. In Z/19 let K=[1,9], A={1,3,4,8,9}, H=2, and use old axes (1,5), the latter unrestricted on K. Distinct endpoints have no midpoint in A (the integer model has no wrap). The signatures in order are (1,1),(1,1),(0,1),(0,0),(1,1). The root is heavy. The two prescribed median thresholds coincide after 3. The prefix keeps q=2/5 and p=1/3, so its surplus is 1/15 and the branch terminates immediately without a fault. The other child has three distinct signatures on three points, so the full-tree heavy requirement fails. Backward saturation certifies the root with budget zero nevertheless.

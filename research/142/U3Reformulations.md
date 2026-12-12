@@ -68,6 +68,10 @@ Write L=log(1/α), Δ=L−L', c=log(|K|/|K'|), and k=d'−d for a chosen child; 
 
 **Terminal contract.** The tree must force an actual progression or another exact contradiction, not just an invalid next state. For example, in an odd cyclic carrier with the convex midpoint lower bound, if |K|>2^(d+1) and α>1−2^(−d)/6, deleting the missing points destroys at most 3(1−α)|K|² ordered triples, so more than |K| triples remain, forcing a nontrivial one. This is one possible exit, not a theorem that the proposed refinements reach it.
 
+## Follow-up: the boundary switch
+
+[BoundarySwitch](BoundarySwitch.md) proves two routes from the same state: low A-weighted leakage recovers a regular fresh window; high leakage with sufficiently small ambient shells gives a rank-free move. Small realized phase support can instead be handled by exact fibers. The remaining target is the high-ambient-mass, large-support case, including its width cost.
+
 ## Order of attacks
 
 1. **First:** pair W1 with B2/B4 and V2 on the *same* candidate window. Measure net gain after actual positive leakage, and price retained mass using correlations instead of the worst product when justified.

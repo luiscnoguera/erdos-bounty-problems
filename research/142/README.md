@@ -2,6 +2,8 @@
 
 **Status: Partial.** [The original question](https://www.erdosproblems.com/142) asks for an asymptotic formula for the largest size of a subset of an interval containing no nonconstant progression of length k. This note addresses k = 3 and does not give a new asymptotic bound. See [Raghavan](https://arxiv.org/abs/2603.27045) and [Elsholtz–Roth](https://arxiv.org/abs/2611.40206) for recent upper and lower bounds.
 
+See also [Thirteen reformulations and test results](Reformulations.md), with a compressed automaton and a signed-carry construction.
+
 ## 1. Exact incidence reformulation
 
 For each positive step d put an edge between x and x+d if both lie in A. Every vertex has degree at most two. A vertex has degree two exactly when it is the midpoint of a three-term arithmetic progression with step d. Thus A is 3-AP-free if and only if every step graph is a matching. If e_d counts edges and v_d counts their incident vertices, double counting gives exactly 2e_d − v_d progressions: e_d = (n_1 + 2n_2)/2 and v_d = n_1 + n_2, with n_i the number of vertices of degree i.

@@ -4,6 +4,8 @@
 
 See also [Thirteen reformulations and test results](Reformulations.md), with a compressed automaton and a signed-carry construction.
 
+See also [Multiscale barriers and exact automaton certificates](Multiscale.md), including why sparse selections and fixed digit memory cannot reach the target scale.
+
 ## 1. Exact incidence reformulation
 
 For each positive step d put an edge between x and x+d if both lie in A. Every vertex has degree at most two. A vertex has degree two exactly when it is the midpoint of a three-term arithmetic progression with step d. Thus A is 3-AP-free if and only if every step graph is a matching. If e_d counts edges and v_d counts their incident vertices, double counting gives exactly 2e_d − v_d progressions: e_d = (n_1 + 2n_2)/2 and v_d = n_1 + n_2, with n_i the number of vertices of degree i.

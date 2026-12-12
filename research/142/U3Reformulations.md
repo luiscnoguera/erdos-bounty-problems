@@ -70,7 +70,7 @@ Write L=log(1/α), Δ=L−L', c=log(|K|/|K'|), and k=d'−d for a chosen child; 
 
 ## Follow-up: the boundary switch
 
-[BoundarySwitch](BoundarySwitch.md) proves two routes from the same state: low A-weighted leakage recovers a regular fresh window; high leakage with sufficiently small ambient shells gives a rank-free move. Small realized phase support can instead be handled by exact fibers. The remaining target is the high-ambient-mass, large-support case, including its width cost.
+[BoundarySwitch](BoundarySwitch.md) proves two routes from the same state: low A-weighted leakage recovers a regular fresh window; high leakage with sufficiently small ambient shells gives a rank-free move. Small realized phase support can instead be handled by exact fibers. For high ambient mass and large support, [FaceCompression](FaceCompression.md) proves an exact gain-or-width-reduction fallback. The remaining target is to control the number and cumulative price of those reductions.
 
 ## Order of attacks
 

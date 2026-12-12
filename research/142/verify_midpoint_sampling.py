@@ -99,4 +99,46 @@ def run():
         _,cert,_=sampling(N,K,A,w,R,U,tau);rows+=1;passing+=cert>0
     print('sampling identity and exact selector rows, passing',rows,passing)
 
-if __name__=='__main__':examples();run()
+def partition_score(N,K,A,w,R,U,blocks,L=Q(1)):
+    xs,E=graph(N,K,A);norm=sum(x*x for x in w);Z=sum(w[i]*w[j] for i,j,m in E)
+    assert set.union(*blocks)==A and sum(map(len,blocks))==len(A) and Z
+    W=V=total=Q(0);best=Q(-1)
+    for B in blocks:
+        I=closure(N,K,B);t=Q(sum(w[i]**2 for i,x in enumerate(xs) if x in B),norm)
+        e=Q(sum(w[i]*w[j] for i,j,m in E if xs[i] in B and xs[j] in B),Z);p=Q(len(I),len(K))
+        W+=e;V+=t*len(I)
+        score=(L+Q(U,len(K)))*R/U*e-Q(U,len(K))*t-L*t*p
+        total+=score;best=max(best,score)
+        if score>0:
+            s=R/U*e/t;assert s>p and Q(U,len(K))*(1-s)<L*(s-p)
+    assert total==(L+Q(U,len(K)))*R/U*W-Q(U,len(K))-L*V/len(K)
+    if total>0:assert best>0
+    return total,W,V
+
+
+def correlated():
+    # Two blocks defined by the highest ternary digit, not independent endpoints.
+    for d in (4,5,6):
+        M=3**d;N=2*M+1;a=2**d;K=set(range(1,M+1))
+        A={1+2*sum(3**j for j in range(d) if m>>j&1) for m in range(a)}
+        B={x for x in A if x<=M//3};blocks=[B,A-B]
+        score,W,V=partition_score(N,K,A,[1]*a,Q(a-1),Q(a-1),blocks)
+        assert score>0 and W==Q(a//2-1,a-1) and V==Q(M,3)
+        assert sum(len(closure(N,K,C)) for C in blocks)==2*M//3
+        print('correlated ternary partition d, W, V/M, score',d,W,V/M,score)
+    rng=Random(3142);rows=passed=0
+    for _ in range(200):
+        n=rng.randint(4,18);N=2*n+1;K=set(range(1,n+1));A=set()
+        for x in rng.sample(sorted(K),n):
+            if rng.randrange(2) and free(N,A|{x}):A.add(x)
+        if len(A)<2:continue
+        xs,E=graph(N,K,A)
+        if not E:continue
+        w,R,U=bounds(len(A),E,5);U=min(U,len(A)-1,len(K)-len(A))
+        groups=defaultdict(set)
+        for x in A:groups[rng.randrange(2,5)].add(x)
+        blocks=list(groups.values())
+        score,_,_=partition_score(N,K,A,w,R,U,blocks);rows+=1;passed+=score>0
+    print('correlated partition rows, passing',rows,passed)
+
+if __name__=='__main__':examples();run();correlated()

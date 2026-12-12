@@ -90,14 +90,46 @@ To prove the lower bound, fix an integer K0>=1. The fraction of ternary strings 
 
 Indeed keep the old-axis prefix [1,3^(d-1)], fixing the highest ternary digit of T to zero. The actual child has a'=2^(d-1), M'=M/3, Lambda'=a/2-1, p=1/3 and s=(a/2-1)/(a-1). For d>=4 the cut satisfies sigma(1-s)<=s-p at L=1: at d=4 the two sides are 8/81 and 2/15; as d increases sigma decreases, 1-s decreases and s-p increases. Hence one structured cut is self-financing while the independent-sampling test fails in large dimensions. This identifies midpoint multiplicity, rather than mere availability of a geometrically realizable subset, as a real obstruction to this particular selection proof.
 
-## 5. Verification and pending dependency
+## 5. Correlated block selector and midpoint closure defect
+
+Fix any partition A into nonempty blocks B_j. Use the same parent v,R,U and define t_j as the squared-norm fraction on B_j, e_j as the weighted ordered-edge fraction having both endpoints in B_j, and S_j=S_(B_j), p_j=|S_j|/M. Put
+
+    W=sum_j e_j,
+    V_block=sum_j t_j |S_j|.
+
+The first statistic is one minus weighted cross-block edge mass. The second is a volume weighted by the endpoint norm, not a sum of unrelated best child volumes. It has an explicit midpoint-incidence decomposition:
+
+    V_block = sum_j t_j |B_j|
+        + sum_m sum_{j: at least one edge of midpoint m is internal to B_j} t_j.
+
+**Correlated block theorem.** If
+
+    (L+U/M)(R/U) W > U/M + L V_block/M,                  (5)
+
+one of the actual midpoint closures S_j is a proper positive-reserve self-financing macro at price L. Indeed sum the signed scores X_j from section 3; the t_j sum to one. The sum is strictly positive by (5). One row has positive score and the same-child argument of section 3 applies. This uses no independence of the endpoints. For exact Perron weights the condition is
+
+    V_block/M < W - (sigma/L)(1-W).
+
+In the ternary clique partition by the highest digit gives W=(a/2-1)/(a-1), V_block=M/3. Thus (5) passes for every d>=4 at L=1, even though independent sampling fails for all fixed fractions in large dimensions. The partition theorem is a certificate for a supplied partition, not a proof that a universally useful partition can be found.
+
+**Equal-block closure defect.** At a padded interval root let B be a largest parity clique of size b, so Lambda=b-1>0. Suppose b is divisible by k>=2 and partition B into k equal consecutive blocks of b/k points in the axis-1 order. Use the Perron vector uniform on B and zero elsewhere; the remaining A-points can be in zero-weight blocks. The closures S_j of the k positive-weight blocks are disjoint, because each contains only sites between its own minimum and maximum endpoints. Write
+
+    D_closure=M-sum_(j=1)^k |S_j|.
+
+Then (5) follows exactly when
+
+    D_closure > (k-1)(M/(b-1)+b/L).                       (6)
+
+Indeed W=(b/k-1)/(b-1) and V_block=(M-D_closure)/k; substitute these in (5) and multiply by kM. The defect includes internal sites that are not any retained midpoint or endpoint as well as gaps between blocks. Thus (6) is not merely the largest-gap test. It still does not force such a defect or bound it independently of the extremal problem. In the expanded graph section 2 realizes the actual closure; restricting only to its enclosing old-axis interval can lose the volume gain.
+
+## 6. Verification and pending dependency
 
 Run from repository root:
 
     python3 research/142/verify_midpoint_sampling.py
 
-The local run passed 2550 singleton-exposure rows across odd N=3,...,101 (444 nonunit x), 206 exact sampling-state rows (121 passing the price-one criterion), the unique-midpoint clique, and the ternary multiplicity formula for d=2,...,8 (materialized and exhaustively sampled for d=2,3). The checker enumerates every sample of the small A, computes rational probabilities and the actual child closure, and checks both expectation identities and the same-child inequality. The asymptotic limit is a written proof, not inferred from the small computations. The printed decimals in the ternary example are descriptive; the tests are exact fractions.
+The local run passed 2550 singleton-exposure rows across odd N=3,...,101 (444 nonunit x), 206 exact sampling-state rows (121 passing the price-one criterion), the unique-midpoint clique, and the ternary multiplicity formula for d=2,...,8 (materialized and exhaustively sampled for d=2,3). The checker enumerates every sample of the small A, computes rational probabilities and the actual child closure, and checks both expectation identities and the same-child inequality. The asymptotic limit is a written proof, not inferred from the small computations. The printed decimals in the ternary example are descriptive; the tests are exact fractions. The extended verifier additionally passed 170 exact correlated partition rows, 74 with a positive price-one certificate, and the highest-digit partition for d=4,5,6. For the latter the exact score is respectively 14/405, 638/7533, 586/5103.
 
-[MidpointSampling.lean](MidpointSampling.lean) is the associated Lean development for the modular exposure arithmetic (given explicit inverse certificates) and finite positive-row selection. See the repository CI audit for its exact verified revision and scope. The full probability identity, graph Rayleigh step, and asymptotic obstruction remain written proofs unless separately formalized.
+[MidpointSampling.lean](MidpointSampling.lean) is the associated Lean development for the modular exposure arithmetic (given explicit inverse certificates) and finite positive-row selection. The corrected module compiled in [GitHub Actions run 49004439124](https://github.com/luiscnoguera/erdos-bounty-problems/actions/runs/49004439124), at head `c60f3bd573e649a4011f103953d994a88dad4c46` on pinned Lean 4.19.0, with warnings as errors. All five declarations (scaled_phase, kernel_phase, inverse_cancel, expose_nonzero, positive_sample) were checked; the full audit compiled 24 modules and printed 133 axiom reports, with only propext, Quot.sound, Classical.choice across the reports and no sorryAx. Earlier attempts failed on an unsupported tactic and an unnormalized congruence rewrite; the corrected revision is the certified one. The expose_nonzero statement proves uniqueness of the actual two-phase score on all residues given explicit inverse identities; existence of the inverse certificate via coprimality remains a written argument. The full probability identity, graph Rayleigh step, and asymptotic obstruction remain written proofs unless separately formalized.
 
-**Pending U4:** replace independent sampling by a correlated selection that reduces the multiplicity-heavy midpoint support while retaining enough spectral radius, or combine the priced sampling test with adaptive phase localization and bounded preparations. The expanded graph's unpriced viability was already proved; arbitrary carrier realization makes the geometric part of sampling exact but does not bound its price or the number of elementary cuts. The ternary obstruction shows why merely increasing the sample search or replacing one uniform retention parameter does not supply a universal expectation criterion. The target O_H(1/alpha) spectral preparation budget remains unresolved. No new general bound or asymptotic equivalent is claimed. Status Partial, exclusively k=3.
+**Pending U4:** force a correlated partition satisfying (5), for example a sufficiently large closure defect in (6), or combine the priced sampling and partition tests with adaptive phase localization and bounded preparations. The expanded graph's unpriced viability was already proved; arbitrary carrier realization makes the geometric part of sampling exact but does not bound its price or the number of elementary cuts. The ternary obstruction shows why merely increasing the sample search or replacing one uniform retention parameter does not supply a universal expectation criterion. The target O_H(1/alpha) spectral preparation budget remains unresolved. No new general bound or asymptotic equivalent is claimed. Status Partial, exclusively k=3.

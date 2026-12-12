@@ -10,6 +10,8 @@ See [the topology-inspired decomposition for every progression length](Decomposi
 
 See [the cross-level budget and reconstruction obstructions](CrossLevel.md) for the entropy/Fourier interface, cyclic coloring, and the limitations of low-width and local certificates.
 
+See [Spectral witnesses across residue levels](Spectral.md) for alias energy, centered tests, and repetition obstructions.
+
 ## 1. Exact incidence reformulation
 
 For each positive step d put an edge between x and x+d if both lie in A. Every vertex has degree at most two. A vertex has degree two exactly when it is the midpoint of a three-term arithmetic progression with step d. Thus A is 3-AP-free if and only if every step graph is a matching. If e_d counts edges and v_d counts their incident vertices, double counting gives exactly 2e_d − v_d progressions: e_d = (n_1 + 2n_2)/2 and v_d = n_1 + n_2, with n_i the number of vertices of degree i.

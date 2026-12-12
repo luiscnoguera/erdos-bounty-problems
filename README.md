@@ -4,6 +4,12 @@ A research project on Erdős problems that carry cash prizes. We look for ways t
 
 This project adapts the proof methodology developed in [Topology Open Problems](https://github.com/luiscnoguera/Topology-Open-Problems). It is an independent research repository, not an official register of prizes or solutions.
 
+## Results index
+
+- [Open research and partial results](research/README.md), starting with [Erdős #142](research/142/README.md).
+- [Complete solutions from this project](solved/README.md).
+- [Resolutions from the literature](literature/README.md).
+
 ## Method
 
 1. **Fix the original question.** Record the problem number, exact hypotheses and quantifiers, source, and known results. Check the literature, including preprints, before starting. Record the stated prize and the date it was checked; a listed prize is not a claim of eligibility or payment.

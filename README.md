@@ -20,6 +20,14 @@ This project adapts the proof methodology developed in [Topology Open Problems](
 4. **Prove the pieces.** Prove each result under its exact assumptions. Record failed routes as narrowly as possible. Use computation to test examples and Lean to verify identified statements; keep finite evidence and formalized kernels separate from full proofs.
 5. **Reassemble the original claim.** Compose the proved pieces in dependency order and check that each output supplies the next piece’s hypotheses, including compatibility when several choices must be made together. Translate the combined proof or counterexample back to the original statement. If the pieces do not yet fit, add the missing bridge to the tree and repeat. A result remains **Partial** until the reassembled argument covers the original claim.
 
+### Reusing a proof from another problem
+
+- **Extract the working mechanism.** Start with the actual proof: which witness, invariant, or accounting identity made it work, and under which hypotheses?
+- **Translate and stress-test it.** Specify the objects and maps in the new problem. Look for two inputs the new summary identifies but the desired conclusion distinguishes. If the transfer loses information, add a recovery rule or state the limitation.
+- **Reassemble only proved bridges.** Keep proved transfers and exact obstructions in the dependency tree. Keep unsuccessful or conditional exploratory routes in a separate ledger, linked to the first missing step.
+
+The [topology audit and worked transfers for #142](research/142/TopologyTransfers.md) apply this checklist.
+
 ## What each problem record should contain
 
 - Original statement, source, literature status, and dated prize information.

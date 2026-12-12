@@ -1,0 +1,59 @@
+# What transferred from the completed topology arguments
+
+This note extends the project method, not the solution count. Read the proofs themselves: several are exact characterizations or written reductions with selected Lean kernels, and some use explicitly cited classical inputs. None of that automatically transfers to a quantitative Erdős bound. [Fifty checked transfer attempts](TopologyTransferLedger.md) record which ideas gave an arithmetic lemma, which gave a counterexample, and where the bridge still fails. Only proved bridges or exact obstructions are linked in the main #142 tree.
+
+## Audit of successful mechanisms
+
+| Topology proof | What actually did the work | Transfer rule for Erdős #142 |
+|---|---|---|
+| [P29](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P29/README.md) | Characterize an order by a representation plus the information needed at exceptional boundaries; prove both reconstruction directions. | Require a decoding identity and an adversarial test for any compressed phase/digit representation. Do not confuse a convenient encoding with a detector. |
+| [P18/P19](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/derived/UnifiedOrderedWitnesses/README.md) and [P20](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P20/README.md) | A common ordered witness core resolves nontrivial intervals, but isolated points or integer fibers supply information that the projected order forgets. | Test not only the projected labels but what can happen inside one fiber and at the joins. The equal-count quotient counterexample below is an exact obstruction. |
+| [P62/P63](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P62-P63/README.md) | An exact detector must be checked on the full stated class; a small witness refutes a universal implication. | Specify whether the task is universal exact detection, one-sided sufficient detection, or an asymptotic bound. Test universal claims with same-summary inputs of opposite status. |
+| [P1004](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P1004/README.md) | Account for the resources of a sequence of blocks and their glue, rather than demanding a sharp product identity in each piece. | Use a running charge and record the losses at interfaces. [RunningBudget](RunningBudget.md) gives a concrete proof of this transfer for old-mode moves. |
+| [P1012](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P1012/README.md) | Distinguish one-step approximation from full closure at a limit; exhibit the missing witnesses explicitly. | A progression in an iterated closure is not automatically a progression in the input. Record provenance and depth, as in §3. |
+| [P27](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P27/README.md), [P31](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P31/README.md) | Transfer the property across a coarser model with a precise witness; prune to a hereditary class while proving the desired large structure really survives. | Keep an explicit condition for a retained node to remain useful. Pruning does not prove that a route survives unless availability is established. |
+| [P35](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P35/README.md) and [P1011(b)](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P1011/P1011b.md) | Compress to finitely supported coordinate patterns with compatibility; pay positive witness masses against a common finite-capacity measure. | Charge all claims against one law or a proved transport budget. Independent conditional probabilities need not add. |
+| [Q5.3](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/Ch49-Q5.3/README.md) and [Q5.5](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/Ch49-Q5.5/README.md) | Robust validity over every compatible input; exact distance to the failure set; distinguish a stable verdict from a stable internal choice. | Demand uniform recovery or quantify ambiguity. Score thresholds have exact robustness radii, not implied by one retrospectively chosen successful branch. |
+
+## 1. Universal exact detection: even fiber counts cannot compress the labels
+
+For N≥7 let q be any labeling of [1,N] identifying u<v. There exist equal-size sets of size three, with **identical counts in every fiber of q**, one an AP and the other AP-free. If u≥3 use {u−2,u−1,u}, and replace u by v; successive gaps become 1 and >1. If not and v≤N−2 use {v,v+1,v+2}, replacing v by u; the gaps become >1 and 1. In the remaining case u≤2 and v≥N−1, so v−u≥4; use {u,u+1,u+2} and replace u by v. Again the gaps differ. Thus a universal exact test on fiber counts (even supplied with the cardinality) must be injective in this regime. This does not prohibit extra incidence data, one-sided tests, adaptive labels, or asymptotic promises.
+
+The obstruction can be lifted to larger exact sizes. Start with the AP triple P and its AP-free swap F as above. Take an extremal AP-free set C. Remove C∩(P∪F) and all points completing two points of F to a triple; at most 4+3·3=13 points are lost. On the remainder, join x,y if {x,y,f} is an AP for some f∈F. Once x and f are fixed, y has at most three possibilities, so maximum degree is at most nine. Greedy ten-coloring yields a class of size at least ceil(max(0,r₃(N)−13)/10). Taking all or any of that class R, F∪R stays AP-free, and P∪R still contains P. Fiber counts remain equal. Thus the failure is not confined to tiny inputs.
+
+## 2. Repair after lifting: charge actual coarse defects
+
+Let G=Z/q×Z/m with q,m odd. Above each coarse coordinate x prescribe a cyclically AP-free fiber F_x of size f_x in Z/m (empty fibers allowed). Translate each F_x independently and uniformly. A triple with zero coarse step stays AP-free within its fiber. A nonzero coarse progression x,y,z uses three distinct coarse coordinates; each tuple of points in the fibers satisfies the fine equation with probability 1/m because one independent shift has coefficient ±1. Hence the expected number of offending ordered triples equals
+
+    (1/m) sum_{nonconstant ordered coarse APs x,y,z} f_x f_y f_z.
+
+Some translate realizes at most that expectation. Deleting at most one point for each offending triple produces an actual AP-free set of size at least total fiber mass minus that sum. When q,m are coprime this transfers to the cyclic group of size qm (and then to the integer interval). It tolerates some coarse defects, unlike a no-carry product that requires exact coarse avoidance. The estimate can be vacuous when coarse defects are numerous. Charging repairs only to shallow boundary strips would not work: put identical internally AP-free patterns in three translates F,F+D,F+2D, well inside equal blocks. The pointwise crossing triples are disjoint and force deleting a third of the points, irrespective of strip width.
+
+## 3. Exact iterative midpoint closure, and what it forgets
+
+For a nonempty finite A⊂ℤ define C(A) by adjoining all integer midpoints of pairs. Then C^j(A) is **exactly** the integer averages of 2^j (possibly repeated) entries of A. One direction unwinds the binary operations. Conversely their sum is even for j≥1, so one can pair entries of the same parity; the resulting integer averages have total divisible by 2^(j−1). Repeat. This gives a provenance witness, not a 3-AP in A.
+
+The terminal closure is the full odd-step progression between min A and max A with step equal to the odd part of the gcd of the original differences (the singleton case is immediate). In a finite midpoint-closed set every consecutive gap is odd, or its midpoint would occur between consecutive points. Two consecutive gaps have even total, and the midpoint of their outer endpoints must be the only intermediate point, so the gaps are equal. The terminal odd gap divides the original differences. All iterates stay in the same coset modulo their original gcd's odd part, giving the reverse divisibility. The terminal model is therefore too coarse for exact detection: {0,2,8} already acquires a triple 0,1,2 after one step although the original set is free.
+
+## 4. Stability and incomplete information
+
+The Q5.5 test has a concrete exact arithmetic counterpart. For a real score vector v and threshold τ, set A={i:v_i≥τ}; let m_j be the j-th largest of the minima min_{i∈T}v_i over tested triples T, with multiplicity. The verdict “at least j triples” is m_j≥τ. The order statistic is 1-Lipschitz in max norm; joint perturbations of scores and threshold of norm r can move the margin by at most 2r. Moving all scores uniformly opposite to the change in τ attains this full change. Thus the infimum of the radius for changing the verdict is |m_j−τ|/2, with possible nonattainment on a strict side. This is a stability statement for a specified threshold model, not an upper bound for r₃.
+
+The Q5.3 distinction matters too. With forced set {1,2}, possible set {0,1,2,3}, and exactly three occupied sites, both compatible completions have a triple, but there is no common named triple. A certificate of existence can therefore be a disjunction; choosing a common witness is a stronger, false inference.
+
+**Scope:** the tree entries record these exact statements and their limits. The still-open quantitative branch is forcing and amortizing fresh directions, not recognizing a known progression in a specified input.
+
+
+## 5. One infinite set near-extremal along a subsequence, for each fixed k
+
+Fix k≥3. There is an infinite k-AP-free set A⊂ℕ with
+
+    limsup_(N→∞) |A∩[1,N]| / r_k(N) = 1.
+
+This is a compatibility theorem, not an estimate of r_k(N). Use [Szemerédi's qualitative theorem](https://matwbn.icm.edu.pl/ksiazki/aa/aa27/aa27132.pdf) in the form r_k(N)/N→0. No priority claim is made.
+
+Given a fixed free prefix A0⊂[1,M] and ε∈(0,1/2), take consecutive terms N<N' of the eventual geometric sequence floor((1+ε)^j). Arbitrarily far out there are adjacent pairs with r_k(N')≤(1+2ε)r_k(N): otherwise repeated multiplication by 1+2ε along all sufficiently late terms would contradict r_k(N)≤N. Let B⊂[1,N] be extremal. Shift B by an integer t between kM+1 and N'−N; for large N there are asymptotically εN choices. No crossing k-AP has two old points: its first two would both lie in [1,M], giving last point ≤kM. For a crossing AP with one old first point a, the two earliest new points y+t,z+t determine the only possible shift t=a+z−2y. Averaging over allowed shifts bounds the number of such candidate triples by |A0|·binom(|B|,2)/(number of shifts)=o(|B|), for this fixed prefix and ε. Deleting at most one **new** point per surviving crossing progression leaves a compatible free prefix with size at least (1−ε)r_k(N) inside [1,N']. In particular its ratio to r_k(N') is at least (1−ε)/(1+2ε). Iterate with ε→0 and increasing endpoints, never modifying previous prefixes.
+
+The compatibility conclusion has a topological form. Free subsets of ℕ form a closed compact subspace of {0,1}^ℕ. For any tolerance and required tail index, having one sufficiently near-optimal finite prefix is an open condition and is dense by the extension argument. Having a prefix of arbitrarily small positive ratio is also open and dense: one may append arbitrarily many zeros after a fixed prefix, and r_k(N)→∞ (already true by elementary 3-AP-free constructions). The Baire theorem gives a comeagre set with limsup ratio 1 and liminf ratio 0. This emphasizes why such coherence does not determine the all-scale asymptotic.
+
+A finite implementation needs only the shift counts t=a+z−2y. Choosing a least-loaded shift (including zero-load shifts) explicitly certifies at least |B|−floor(|A0|·binom(|B|,2)/(number of shifts)) new points by deleting a new site from each offending progression. Counting candidate triples is a safe overestimate for k>3.

@@ -16,6 +16,8 @@ See [residual energy and a two-axis density increment](Residual.md), including r
 
 See [long blocks and relative carriers](LongBlocks.md) for the sharp convex midpoint budget and an obstruction to short resonances in fixed coordinates.
 
+See [the rank budget and recognition obstruction](RankBudget.md) for exact and approximate carrier limitations and the cost of phase tests within a fixed span.
+
 ## 1. Exact incidence reformulation
 
 For each positive step d put an edge between x and x+d if both lie in A. Every vertex has degree at most two. A vertex has degree two exactly when it is the midpoint of a three-term arithmetic progression with step d. Thus A is 3-AP-free if and only if every step graph is a matching. If e_d counts edges and v_d counts their incident vertices, double counting gives exactly 2e_d − v_d progressions: e_d = (n_1 + 2n_2)/2 and v_d = n_1 + n_2, with n_i the number of vertices of degree i.

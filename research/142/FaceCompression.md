@@ -57,7 +57,7 @@ The compression rule handles this particular carrier cheaply. Choose an integer 
 | Geometry after compression | Intersecting a single old interval preserves convex lifts exactly. To switch to the fresh-window route, rerun its leakage test on that child. The proof does not presume a cheap new reference. |
 | Number and price of repeated compressions | Use summable density slack, and count genuine reductions of occupied width or covering entropy. Width alone bounds the count only at the microscopic label scale; that may still be far too large for a competitive bound. A new intrinsic-scale potential or a bound on repeated correlations is the missing lemma. |
 
-The earlier block “heavy ambient boundary with many labels” therefore has an unconditional finite fallback that makes identifiable geometric progress. It does not yet have a competitive multi-stage bound. No asymptotic improvement is claimed.
+The earlier block “heavy ambient boundary with many labels” therefore has an unconditional finite fallback that makes identifiable geometric progress. It does not yet have a competitive multi-stage bound. [MacroCompression](MacroCompression.md) groups the moves into a single priced selection and isolates the scale-floor obstruction. No asymptotic improvement is claimed.
 
 Verification:
 

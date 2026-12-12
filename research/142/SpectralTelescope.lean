@@ -37,6 +37,13 @@ theorem nontrivial_count_at_odd_center (pairs diag m : Nat)
     (hd : diag ≤ 1) (hm : m = 2*pairs + diag) (ho : m % 2 = 1) :
     m-1 = 2*pairs := by omega
 
+theorem exact_count_from_residue (actual representative modulus : Nat)
+    (ha : actual < modulus) (hr : representative < modulus)
+    (heq : actual % modulus = representative % modulus) :
+    actual = representative := by
+  rwa [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hr] at heq
+
+#print axioms exact_count_from_residue
 #print axioms remove_observation_error
 #print axioms absorb_majorant_cost
 #print axioms weighted_budget_adds

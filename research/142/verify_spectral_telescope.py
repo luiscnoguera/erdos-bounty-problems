@@ -135,7 +135,23 @@ def test_factorial():
             assert partial>=true if j%2 else partial<=true
             checks+=1
         assert partial==true
+        for R in range(1,17):
+            residue=sum((-1)**(j+1)*(j-2)*2**(j-2)*comb(m,j) for j in range(3,R+2))
+            assert (residue-true) % (2**R)==0
     print(f"Signed factorial hierarchy: {checks} integer truncations")
+
+
+def test_odd_lengths():
+    for mask in range(1<<8):
+        A={x for x in range(8) if mask>>x&1}
+        for s in (1,2,3):
+            M={y:sum(all(y+i*d in A and y-i*d in A for i in range(1,s+1))
+                     for d in range(-7,8)) for y in range(8)}
+            assert {y for y,m in M.items() if m%2}==A
+            direct=sum(all(x+j*d in A for j in range(2*s+1))
+                       for x in A for d in range(-7,8) if d)
+            assert sum(m-1 for m in M.values() if m%2)==direct
+    print("Odd lengths 3, 5, 7: 768 finite interval checks")
 
 
 if __name__=="__main__":
@@ -145,3 +161,4 @@ if __name__=="__main__":
     test_histogram()
     test_thin_child()
     test_factorial()
+    test_odd_lengths()

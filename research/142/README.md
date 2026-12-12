@@ -1,28 +1,60 @@
-# Erdős #142: from pair counts to incidence
+# Erdős #142: proof tree and research ledger
 
-**Status: Partial.** [The original question](https://www.erdosproblems.com/142) asks for an asymptotic formula for the largest size of a subset of an interval containing no nonconstant progression of length k. This note addresses k = 3 and does not give a new asymptotic bound. See [Raghavan](https://arxiv.org/abs/2603.27045) and [Elsholtz–Roth](https://arxiv.org/abs/2611.40206) for recent upper and lower bounds.
+**Status: Partial.** No new general bound for r₃(N) is claimed. The [original problem](https://www.erdosproblems.com/142) asks for an asymptotic formula for r_k(N), the maximum size of a subset of [1,N] with no nonconstant k-term arithmetic progression. A full result supplies an explicit scale f_k(N) with r_k(N)/f_k(N)→1 for each fixed k≥3. An order-of-magnitude estimate is weaker; settling k=3 alone is a landmark, not full closure.
 
-See also [Thirteen reformulations and test results](Reformulations.md), with a compressed automaton and a signed-carry construction.
+## Dependency tree
 
-See also [Multiscale barriers and exact automaton certificates](Multiscale.md), including why sparse selections and fixed digit memory cannot reach the target scale.
+- **T0 · Original asymptotic [OPEN]**
+  - **T1 · Three terms [PARTIAL]**
+    - **U · Upper bound [OPEN]**
+      - **U1 · Detect progressions in a specified set [PROVED].** Exact incidence, midpoint and active residue certificates. This does not force a progression from density alone.
+      - **U2 · If a carrier has too few progressions, find a productive witness [PARTIAL].** A centered Fourier witness exists under the established convex-carrier size condition; stronger witnesses and controlled alternatives are needed at the quantitative scale of interest.
+      - **U3 · Choose a child that is both productive and suitable for the next step [OPEN; current priority].** The entropy budget identifies profitable children. Such a child need not preserve the bandwidth or the geometry required by U2.
+      - **U4 · Pay for all stages and force termination [CONDITIONAL].** Fixed-span and conditional entropy stopping arguments exist. Their hypotheses must hold along one actual refinement, with volume left for a final progression test. An accounting bound alone does not construct that refinement.
+      - **U5 · Transfer back to intervals and compare rates [PARTIAL].** Zero padding gives exact qualitative transfer in the needed direction. Finite/local block transfer gives a constant factor, not a limiting ratio. The quantitative benchmark is below.
+    - **L · Lower bound [PARTIAL].** No-carry digit products and finite carry automata supply certified constructions. Need families whose size matches the target upper scale with the correct leading behavior, not merely a better fixed-base example.
+    - **J · Match upper and lower [OPEN].** Compare on the same N, with the same definition and precision. A leading exponent alone need not decide the asymptotic ratio.
+  - **T2 · Odd k≥5 [PARTIAL TOOLS].** Exact residue interfaces, finite-state/block tools, and parity/moment detection transfer. No general sharp upper/lower match follows.
+  - **T3 · Even k≥4 [PARTIAL TOOLS].** Exact residue and carry interfaces transfer; the midpoint parity marker does not automatically transfer. A replacement is needed only if pursuing that route; other routes need not wait for it.
 
-See [the topology-inspired decomposition for every progression length](Decomposition.md) for the exact residue interfaces, general future masks, and joint carry compression.
+These are dependencies, not a promised sequence. For example, an upper-bound proof by another method may bypass U3; a constructive lower bound does not depend on our Fourier detector.
 
-See [the cross-level budget and reconstruction obstructions](CrossLevel.md) for the entropy/Fourier interface, cyclic coloring, and the limitations of low-width and local certificates.
+## What is already proved, and where it fits
 
-See [Spectral witnesses across residue levels](Spectral.md) for alias energy, centered tests, and repetition obstructions.
+**Labels:** **Exact** means the information in the stated representation can be recovered for the specific task; **Conditional** gives a theorem under extra hypotheses; **Finite** is a certified computation, not an asymptotic theorem; **Obstruction** refutes the named inference only. Written proofs, Lean kernels, and test scripts have separate scopes, recorded in the linked notes.
 
-See [residual energy and a two-axis density increment](Residual.md), including recovery of the classical Roth-order bound and an obstruction to unsigned dyadic charging.
+| Node | Established result or limit | Evidence |
+|---|---|---|
+| U1 · Incidence | **Exact:** a set has no 3-AP iff the graph for every fixed positive step is a matching. The count is 2e_d−v_d for that step. **Obstruction:** the same multiset of pair differences can hide different 3-AP counts, even at arbitrarily large digit-product scales. | [Proof below](#1-exact-incidence-reformulation), [Lean](Incidence.lean) |
+| U1, T2 · Midpoint histogram | **Exact:** the diagonal is the unique parity marker at a true center. The full histogram recovers the number of progressions; factorial-moment identities and residues recover the exact count from O(log |A|) exact moment orders, for odd lengths. **Obstruction:** even four raw moments can coincide for a progression-free set and one with progressions; this persists under digit products. | [Histogram and logarithmic recovery](SpectralTelescope.md#5-recover-the-lost-center-from-the-full-multiplicity-histogram) |
+| U1 · Active parity | **Exact one-sided test:** a random restriction and one parity bit detect a 3-AP with probability at least 1/8 per trial if present; a characteristic-two endpoint fingerprint is another route. **Obstruction:** for every fixed modulus, even the full original unlabelled histogram modulo that modulus can fail to distinguish existence. | [Residue tests](ResidueTests.md) |
+| U1, U5, T2, T3 · Residue interfaces | **Exact:** split by divisibility level of the step; reconstruct mixed residue/quotient constraints and joint carries. In the three-term parity split, neither of the two mixed constraints can be omitted. | [Decomposition for every k](Decomposition.md) |
+| U5 · Short-step transfer | **Exact bounds:** padded blocks and full-block restrictions bracket short-step density; for the usual scale this transfers within a constant factor to r₃. **Finite:** maximum-cycle density with periodic witness and telescoping potential; future-mask quotient, certified plateaus and obstruction to short periods. | [Transfer below](#2-transfer-from-short-step-density), [13 reformulations](Reformulations.md), [Multiscale](Multiscale.md) |
+| U4, U5 · Local certificates | **Obstructions:** sparse step tests need not force the intended density; the fractional edge LP gives a false 2/3; locally consistent tests need not glue. Additional exact results: cyclic parity lift becomes a bipartiteness test, and finite-width digit models have a block restriction. | [Reformulations](Reformulations.md), [Multiscale](Multiscale.md), [Cross-level obstructions](CrossLevel.md) |
+| U2 · Spectral bookkeeping | **Exact:** dyadic alias energy, removal of the padding baseline, and a signed mixed term that must be retained. **Conditional:** capped reuse of spectral bands gives a quantitative bound. **Obstruction:** raw repeated witnesses and universal short resonance in fixed axes fail. Centered spectral identification holds under its stated additional arithmetic conditions. | [Cross-level](CrossLevel.md), [Spectral](Spectral.md), [Residual](Residual.md), [Long blocks](LongBlocks.md) |
+| U2 · Convex carriers | **Proved:** sharp modular midpoint production for convex phase carriers, including rank dependence; centered relative witnesses in sufficiently large carriers; Gram-budget transfer with the proper baseline. The two-axis iteration reconstructs a classical Roth-scale bound, not a record. | [Long blocks](LongBlocks.md), [Residual](Residual.md) |
+| U3, U4 · Rank and finite Fourier support | **Proved:** exact convex recognition of an AP-free set can require rank log₂|A|; repeated tests with the same bounded generator span have polynomial, not general exponential, cell complexity. A local signed-span certificate charges relative rather than ambient density, with an explicit bandwidth/mass tradeoff. **Conditional:** fixed-span stopping, not a proof that a fixed span suffices. | [Rank budget](RankBudget.md), [Relative spectrum](RelativeSpectrum.md) |
+| U3, U4 · Entropy over refinement | **Proved accounting:** observed relative entropy telescopes over a full partition tree; there is also a profitable-branch selection with a size guarantee. **Obstructions:** a raw chosen chain can repeatedly show expensive witnesses at constant density; the only profitable child of a prescribed partition can force increasing bandwidth even for AP-free A. **Conditional repair:** a boundary and distortion hypothesis yields a controlled majorant. | [Spectral telescope](SpectralTelescope.md) |
+| U2, U3 · Moment route | **Proved:** exact midpoint moment thresholds and a pivot-mask density increment in the low-second-moment regime; the high-moment regime supplies a spectral certificate. **Open at U3:** the pivot carrier need not stay in a class admitting the next midpoint count. | [Midpoint moment branch](SpectralTelescope.md#4-a-different-test-moments-of-the-midpoint-profile) |
+| L, T2, T3 · Lower constructions | **Exact/finite certificates:** no-carry composition, signed-carry state minimization and computed optimal patterns within specified digit-product classes, including a 4-term construction. **Obstruction:** fixed alphabets and fixed-memory languages cannot by themselves provide the desired unrestricted density scale. No global extremal claim from these finite optima. | [Reformulations](Reformulations.md), [Multiscale](Multiscale.md), [Decomposition](Decomposition.md), [Cross-level](CrossLevel.md) |
 
-See [long blocks and relative carriers](LongBlocks.md) for the sharp convex midpoint budget and an obstruction to short resonances in fixed coordinates.
+## The first open node to attack: U3
 
-See [the rank budget and recognition obstruction](RankBudget.md) for exact and approximate carrier limitations and the cost of phase tests within a fixed span.
+Record a selection lemma with three separate outputs. Given an AP-free set in an admissible carrier at a stated size and density, find **one and the same** child that:
 
-See [relative entropy for new phase generators](RelativeSpectrum.md) for an exact signed-span certificate with explicit old bandwidth, and the limits of its density dependence.
+1. raises relative density by a stated amount;
+2. retains a stated fraction of the parent;
+3. belongs to a class for which the next witness and midpoint-counting proof work, with explicit new rank, bandwidth, and boundary loss.
 
-See [amortized phase observations and midpoint moments](SpectralTelescope.md) for the multiscale entropy budget, a thin-cell obstruction, and exact recovery from the midpoint histogram.
+Existence of one child for each criterion separately is not enough. Nor does a lower bound on information gained imply preservation of geometry. Test the proposed lemma against thin shifted bins, repeated spectral witnesses, the signed mixed term, and pivot masks. For an affirmative result, prove the selection or give a verified choice rule before invoking termination. For a negative result, specify whether it defeats a prescribed partition or all admissible selections.
 
-See [low-precision residue tests](ResidueTests.md) for active parity certificates and an obstruction for every fixed modulus on the unlabelled midpoint histogram.
+Only after U3 is quantitative should we price the full loop. Write S=log(1/α) with α=|A|/N. [Raghavan, Theorem 1.4 and its proof](https://arxiv.org/html/2603.27045v3) give an upper-bound benchmark equivalent in budget form to log N≤O(S⁶ log S) for 3-AP-free sets. A sufficient target for an asymptotic improvement by this style of proof is a general bound log N≤F(S) with F(S)=o(S⁶ log S), under comparable normalization. The project's current conditional single-mode bounds are not at that scale. On the construction side, [Elsholtz–Roth](https://arxiv.org/abs/2611.40206) provide a Behrend-scale preprint benchmark; it is a separate branch, not a consequence of U1–U4. Even equality of leading exponents does not imply an asymptotic equivalent: a candidate N exp(−s(N)) needs log(N/r_k(N))=s(N)+o(1) to establish the ratio limit.
+
+## How this tree is maintained
+
+Use this README as the single status index for #142. With each new research commit, update the affected node, link the proof or reproducible counterexample, and state whether it proves the node, needs an extra hypothesis, or only rules out a route. Record the first unmet dependency before starting the next one. Do not duplicate proofs here, reopen a refuted inference without a changed hypothesis, or mark an ancestor complete because a child is complete. Keep computational certificates, Lean scope, and mathematical proofs distinct. The root README links here; this is an update-on-research convention, not a scheduled job.
+
+## Foundational proof notes
 
 ## 1. Exact incidence reformulation
 

@@ -6,7 +6,7 @@ This project adapts the proof methodology developed in [Topology Open Problems](
 
 ## Results index
 
-- [Open research and partial results](research/README.md), starting with [Erdős #142](research/142/README.md).
+- [Open research and partial results](research/README.md), starting with [the Erdős #142 proof tree and research ledger](research/142/README.md#dependency-tree).
 - [Complete solutions from this project](solved/README.md).
 - [Resolutions from the literature](literature/README.md).
 

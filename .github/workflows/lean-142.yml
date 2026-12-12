@@ -1,0 +1,39 @@
+name: Lean 142
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/142/**/*.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/lean-142.yml'
+  pull_request:
+    paths:
+      - 'research/142/**/*.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/lean-142.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spectral-localization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean via elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compile and audit theorem dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean -DwarningAsError=true research/142/SpectralLocalization.lean 2>&1 | tee lean-142.log
+          if grep -q 'sorryAx' lean-142.log; then
+            echo "Unexpected sorryAx dependency"
+            exit 1
+          fi

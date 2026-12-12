@@ -58,11 +58,12 @@ theorem expose_nonzero (g n r s k x : Nat)
       rw [hz, Nat.zero_add] at h
       exact h.symm
     have hj : j < n := by
-      by_contra h
-      have hle : n ≤ j := by omega
-      have hm := Nat.mul_le_mul_left g hle
-      rw [← heq] at hm
-      omega
+      by_cases h : j < n
+      · exact h
+      · have hle : n ≤ j := by omega
+        have hm := Nat.mul_le_mul_left g hle
+        rw [← heq] at hm
+        omega
     have hne' : j ≠ k := by
       intro h
       exact hne (heq.trans (congrArg (fun t => g*t) h))

@@ -12,17 +12,18 @@ This project adapts the proof methodology developed in [Topology Open Problems](
 
 ## Method
 
-1. **Fix the original question.** Record the problem number, exact hypotheses and quantifiers, source, and known results. Check the literature, including preprints, before starting. Record the stated prize and the date it was checked; a listed prize is not a claim of eligibility or payment.
-2. **Find the obstruction.** Start with small cases, boundary cases, and failed arguments. Ask which part of the original formulation makes the problem hard.
-3. **Reformulate, abstract, or redefine.** A reformulation changes how the same question is expressed. An abstraction keeps only the structure needed by the argument. A redefinition changes a notion or invariant to make its role precise; list any assumptions it adds or removes. For each proposal, write down what it preserves and what it forgets.
-4. **Prove the bridge back.** Show how a proof or counterexample in the new formulation yields one in the original problem. Prove both directions before calling a reformulation equivalent. When only one direction holds, label it as a necessary or sufficient condition.
-5. **Test what was lost.** Look for two objects that look identical after abstraction but behave differently in the original problem. If such a pair exists, identify the missing information, repair the abstraction, or use the pair as an obstruction. Computation helps find these cases; finite tests do not prove the general statement.
-6. **Verify the proof at its actual scope.** Write a self-contained proof or counterexample. Where useful, formalize the key lemmas in Lean and state exactly what was checked. Keep machine-checked statements separate from written arguments and from independent mathematical review.
+**Difficult problem → decompose → reformulate → prove → reassemble.**
+
+1. **Start with the difficult problem.** Pin down the original statement, hypotheses, quantifiers, and what counts as a solution. Check the literature, including preprints. Record the source and, when relevant, the stated prize and the date it was checked.
+2. **Decompose it.** Build a dependency tree: the original goal at the root, the lemmas and constructions below it. Give each unresolved node a concrete target and state what other nodes need from it. When a node is still too hard, decompose it again.
+3. **Reformulate each piece.** Try several representations of the same obstacle. Record what each preserves, what it forgets, and whether the bridge is an equivalence, a necessary condition, or a sufficient one. Use small examples and counterexamples to test where the bridge fails.
+4. **Prove the pieces.** Prove each result under its exact assumptions. Record failed routes as narrowly as possible. Use computation to test examples and Lean to verify identified statements; keep finite evidence and formalized kernels separate from full proofs.
+5. **Reassemble the original claim.** Compose the proved pieces in dependency order and check that each output supplies the next piece’s hypotheses, including compatibility when several choices must be made together. Translate the combined proof or counterexample back to the original statement. If the pieces do not yet fit, add the missing bridge to the tree and repeat. A result remains **Partial** until the reassembled argument covers the original claim.
 
 ## What each problem record should contain
 
 - Original statement, source, literature status, and dated prize information.
-- Proposed reformulation and the precise argument that connects it to the original.
+- A live dependency tree, the reformulations at each node, and the argument that reassembles them into the original claim.
 - Proofs, counterexamples, and failed routes worth recording.
 - Current status: **Open**, **Partial**, **Resolved in the literature**, or **Complete project proof**. Independent review and formal verification are tracked separately.
 

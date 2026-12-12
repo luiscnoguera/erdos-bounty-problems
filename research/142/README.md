@@ -58,7 +58,7 @@ Only after U3 is quantitative should we price the full loop. Write S=log(1/α) w
 
 ## How this tree is maintained
 
-Use this README as the single status index for #142. With each new research commit, update the affected node, link the proof or reproducible counterexample, and state whether it proves the node, needs an extra hypothesis, or only rules out a route. Record the first unmet dependency before starting the next one. Do not duplicate proofs here, reopen a refuted inference without a changed hypothesis, or mark an ancestor complete because a child is complete. Keep computational certificates, Lean scope, and mathematical proofs distinct. The root README links here; this is an update-on-research convention, not a scheduled job.
+Use this README as the single status index for #142 and apply the [project method](../../README.md#method): decompose, reformulate, prove, and reassemble. With each new research commit, update the affected node, link the proof or reproducible counterexample, and state whether it proves the node, needs an extra hypothesis, or only rules out a route. Record the first unmet dependency before starting the next one. Do not duplicate proofs here, reopen a refuted inference without a changed hypothesis, or mark an ancestor complete because a child is complete. Keep computational certificates, Lean scope, and mathematical proofs distinct. The root README links here; this is an update-on-research convention, not a scheduled job.
 
 ## Foundational proof notes
 

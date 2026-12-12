@@ -61,13 +61,13 @@ For A⊆[1,n] take N=2n+1, K=[1,n] with axis 1. Modular progressions are ordinar
 
 **The raw residual test can fail at the root for every frequency.** Take n=5, N=11, A={1,2,4,5}, H=2 and axis 1. The only integral midpoints of distinct pairs are 3, outside A. Each parity has mass 1/2. For r=1,...,5 the pairs 220(V,min E), minimizing over one prospective label, are
 
-    (6,12), (12,24), (22,112), (22,112), (13,66).
+    (6,12), (12,24), (22,122), (22,122), (13,66).
 
-The remaining five occur in reverse order. To reproduce the integer calculation, for each t=j/11, j=1,...,10, and each side I, add (5|I∩A|−4|I|)₊ for V and (10|I∩A outside the label|−4|I|)₊ for E, with I restricted to K. Minimize only after summing. Empty labels cannot improve E. Thus 2E>V throughout. In particular §2 cannot force the raw test.
+The remaining five occur in reverse order. To reproduce the integer calculation, for each t=j/11, j=1,...,11 (including the full prefix), and each side I, add (5|I∩A|−4|I|)₊ for V and (10|I∩A outside the label|−4|I|)₊ for E, with I restricted to K. Minimize only after summing. Empty labels cannot improve E. Thus 2E>V throughout. In particular §2 cannot force the raw test.
 
 **Weaker version for iteration.** Define E* by omitting from E every cut with at most H occupied prospective A labels on that side. Such a cut already has a label of relative mass ≥1/H whenever nonempty, including every terminal cut. Thus all bad cuts in §3 are still charged (here bad means no label at all reaches the target). The same proof and budget hold with E*≤V/2 and V≥α/(6πH) in place of the two hypotheses on E and δ. Indeed q−p≥V/2≥α/J is all §4 uses. In the failed root example r=1 gives E*=0 and V=6/220>α/(6πH). The prefix {1,2} gains and terminates.
 
-**Pending.** For a fixed H≥2, can every reached nonterminal interval descendant with a label of mass ≥1/H admit a frequency and a core with V≥α/(6πH) and E*≤V/2? Here descendants use the cuts of §3 with surplus ≥α/J and the stated label property. Section 2 guarantees the V threshold separately. A sufficient invariant is that some such frequency has at most H occupied prospective labels. The open issue is joint selection when many labels split. The conditional bound in §4 needs only one successful path.
+**Update.** [SpectralTransport §5](SpectralTransport.md) refutes the universal descendant assertion for H=2. Existence of a suitable path remains open. The question tested was the following. For a fixed H≥2, can every reached nonterminal interval descendant with a label of mass ≥1/H admit a frequency and a core with V≥α/(6πH) and E*≤V/2? Here descendants use the cuts of §3 with surplus ≥α/J and the stated label property. Section 2 guarantees the V threshold separately. A sufficient invariant is that some such frequency has at most H occupied prospective labels. The open issue is joint selection when many labels split. The conditional bound in §4 needs only one successful path.
 
 ## Checks and comparison
 

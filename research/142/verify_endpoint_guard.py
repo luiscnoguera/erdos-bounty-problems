@@ -20,7 +20,7 @@ def check(n, K, A, modes, r):
     core = max(counts, key=counts.get)
     inv = (n+1)//2
     cuts = []
-    for t in range(1,n):
+    for t in range(1,n+1):
         for side in (True, False):
             J = {x for x in K if (r*x % n < t) == side}
             B = A & J
@@ -81,7 +81,7 @@ def obstruction():
         tests = []
         for core in set(label.values()):
             V = E = 0
-            for t in range(1,11):
+            for t in range(1,12):
                 for side in (True,False):
                     I = {x for x in K if (r*x % 11 < t)==side}
                     p = 4*len(I)
@@ -91,8 +91,8 @@ def obstruction():
                     E += max(0,2*tail-p)
             tests.append((V,E))
         pairs.append(min(tests))
-    assert pairs == [(6,12),(12,24),(22,112),(22,112),(13,66)] + [
-        (13,66),(22,112),(22,112),(12,24),(6,12)]
+    assert pairs == [(6,12),(12,24),(22,122),(22,122),(13,66)] + [
+        (13,66),(22,122),(22,122),(12,24),(6,12)]
     assert all(2*e>v for v,e in pairs)
 
 obstruction()

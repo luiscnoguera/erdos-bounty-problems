@@ -70,7 +70,8 @@ theorem expose_nonzero (g n r s k x : Nat)
     have hrne : (r*j)%n ≠ n-1 := by
       intro h
       have he : (r*j)%n = (r*k)%n := h.trans htarget.symm
-      have he' := congrArg (fun t => (s*t)%n) he
+      have he' : (s*((r*j)%n))%n = (s*((r*k)%n))%n :=
+        congrArg (fun t => (s*t)%n) he
       rw [inverse_cancel n r s j hi hj, inverse_cancel n r s k hi hk] at he'
       exact hne' he'
     have hlt : (r*j)%n < n-1 := by
